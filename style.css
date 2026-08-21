@@ -154,15 +154,22 @@ body {
 
   background: radial-gradient(
     ellipse at 50% 0%,
-    rgba(255, 245, 170, 0.8) 0%,
-    rgba(255, 224, 100, 0.45) 25%,
-    rgba(255, 215, 59, 0.2) 50%,
-    transparent 75%
+    rgba(255, 250, 190, 0.65) 0%,
+    rgba(255, 235, 140, 0.38) 18%,
+    rgba(255, 220, 100, 0.18) 38%,
+    rgba(255, 210, 80, 0.07) 58%,
+    transparent 78%
   );
 
   clip-path: polygon(43% 0%, 57% 0%, 100% 100%, 0% 100%);
 
+  filter: blur(28px);
+
   transition: opacity 0.8s ease;
+}
+
+.light.active {
+  opacity: 0.75;
 }
 
 .lamp.on .lamp-shade {
@@ -224,22 +231,40 @@ body {
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 768px) {
   .lamp {
-    top: 2%;
+    top: 3%;
   }
 
   .lamp-shade {
-    width: 80px;
-    height: 50px;
+    width: 100px;
+    height: 60px;
+  }
+
+  .bulb {
+    width: 35px;
+    height: 35px;
   }
 
   .cord {
-    height: 70px;
+    height: 90px;
+  }
+
+  .handle {
+    width: 20px;
+    height: 20px;
   }
 
   .light {
-    width: 350px;
-    height: 500px;
+    /*
+      lamp = 3%
+      shade = 60px
+    */
+    top: calc(3% + 60px);
+
+    width: 450px;
+    height: 600px;
+
+    filter: blur(18px);
   }
 }
