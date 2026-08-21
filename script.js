@@ -6,15 +6,13 @@ const light = document.querySelector("#light");
 const switchSound = new Audio("./sounds/switch.mp3");
 
 let isDragging = false;
-
 let startY = 0;
-
 let pullDistance = 0;
-
 let isLampOn = false;
 
-const MAX_PULL = 100;
+let initialCordHeight = 0;
 
+const MAX_PULL = 100;
 const MIN_PULL_TO_TOGGLE = 35;
 
 handle.addEventListener("pointerdown", (event) => {
@@ -24,9 +22,9 @@ handle.addEventListener("pointerdown", (event) => {
 
   pullDistance = 0;
 
-  handle.setPointerCapture(event.pointerId);
+  initialCordHeight = parseFloat(getComputedStyle(cord).height);
 
-  handle.style.transition = "none";
+  handle.setPointerCapture(event.pointerId);
 
   cord.style.transition = "none";
 });
@@ -48,9 +46,7 @@ document.addEventListener("pointermove", (event) => {
 
   pullDistance = distance;
 
-  cord.style.transform = `scaleY(${1 + distance / 120})`;
-
-  handle.style.transform = `translateY(${distance}px)`;
+  cord.style.height = `${initialCordHeight + distance}px`;
 });
 
 document.addEventListener("pointerup", () => {
@@ -60,13 +56,9 @@ document.addEventListener("pointerup", () => {
 
   isDragging = false;
 
-  cord.style.transition = "transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)";
+  cord.style.transition = "height 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)";
 
-  handle.style.transition = "transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)";
-
-  cord.style.transform = "scaleY(1)";
-
-  handle.style.transform = "translateY(0)";
+  cord.style.height = `${initialCordHeight}px`;
 
   if (pullDistance >= MIN_PULL_TO_TOGGLE) {
     if (isLampOn) {
