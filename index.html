@@ -2,20 +2,34 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="style.css" />
 
     <title>Lamp</title>
+
+    <link rel="stylesheet" href="style.css" />
   </head>
+
   <body>
-    <div class="container">
-      <div class="blub"></div>
-      <div class="cap"></div>
-      <div class="cord-container">
-        <div class="cord"></div>
-        <div class="handle"></div>
+    <main class="scene">
+      <div class="lamp" id="lamp">
+        <div class="lamp-shade">
+          <div class="bulb"></div>
+        </div>
+
+        <div class="cord-wrapper">
+          <div class="cord" id="cord"></div>
+
+          <button
+            class="handle"
+            id="handle"
+            aria-label="Pull the lamp cord"
+          ></button>
+        </div>
       </div>
-    </div>
+
+      <div class="light" id="light"></div>
+    </main>
 
     <script src="./script.js"></script>
   </body>

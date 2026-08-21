@@ -1,78 +1,245 @@
-/* main styles (lamp is off)*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+}
 
 body {
+  background: #0d0d3b;
+}
+
+.scene {
+  position: relative;
+
+  width: 100%;
+  min-height: 100vh;
+
+  overflow: hidden;
+
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: #0d0d3b;
-  min-height: 100vh;
 }
 
-.container {
+.lamp {
+  position: absolute;
+
+  top: 5%;
+  left: 50%;
+
+  transform: translateX(-50%);
+
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
+
+  z-index: 10;
 }
 
-.blub {
-  width: 100px;
-  height: 150px;
-  border: 2px solid white;
-  border-radius: 100px 100px 100% 100%;
-  background-color: transparent;
+.lamp-shade {
+  position: relative;
+
+  width: 130px;
+  height: 80px;
+
+  background: #1a1a2e;
+
+  border: 3px solid #f5f5f5;
+
+  border-radius: 70px 70px 20px 20px;
 
   transition:
-    background-color 1s,
-    box-shadow 1s;
+    background-color 0.6s ease,
+    box-shadow 0.6s ease;
+
+  z-index: 2;
 }
 
-.cap {
-  width: 50px;
-  height: 30px;
+.bulb {
+  position: absolute;
+
+  left: 50%;
+  bottom: -25px;
+
+  transform: translateX(-50%);
+
+  width: 45px;
+  height: 45px;
+
+  border-radius: 50%;
+
+  background: #25253d;
+
   border: 2px solid white;
-  border-radius: 100% 100% 100% 100%;
+
+  transition:
+    background-color 0.5s ease,
+    box-shadow 0.5s ease;
 }
 
-.cord-container {
+.cord-wrapper {
+  position: relative;
+
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
 .cord {
-  height: 150px;
-  border: 2px solid white;
+  width: 4px;
+  height: 120px;
+
+  background: #f5f5f5;
+
+  border-radius: 10px;
+
+  transform-origin: top center;
+
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .handle {
-  width: 10px;
-  height: 10px;
-  border: 2px solid white;
-  border-radius: 100%;
+  width: 24px;
+  height: 24px;
+
+  border-radius: 50%;
+
+  border: 3px solid white;
+
+  background: #1a1a2e;
+
+  cursor: grab;
+
+  padding: 0;
+
+  transform-origin: top center;
+
+  transition:
+    transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color 0.3s ease;
+
+  touch-action: none;
 }
 
-/* lamp is on */
+.handle:hover {
+  background: #33334f;
+}
 
-/* body.on {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background-color: #f5e0a3;
-  min-height: 100vh;
-} */
+.handle:active {
+  cursor: grabbing;
+}
 
-.blub.on {
-  width: 100px;
-  height: 150px;
-  border: 2px solid white;
-  border-radius: 100px 100px 100% 100%;
-  background-color: transparent;
-  background-color: #ffd700;
+.light {
+  position: absolute;
+
+  z-index: 5;
+
+  top: 14%;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  width: 650px;
+  height: 700px;
+
+  pointer-events: none;
+
+  opacity: 0;
+
+  background: radial-gradient(
+    ellipse at 50% 0%,
+    rgba(255, 245, 170, 0.8) 0%,
+    rgba(255, 224, 100, 0.45) 25%,
+    rgba(255, 215, 59, 0.2) 50%,
+    transparent 75%
+  );
+
+  clip-path: polygon(43% 0%, 57% 0%, 100% 100%, 0% 100%);
+
+  transition: opacity 0.8s ease;
+}
+
+.lamp.on .lamp-shade {
+  background: #ffd700;
+
   box-shadow:
     0 0 10px #fff,
-    0 0 20px #fff,
-    0 0 40px #ffe066,
-    0 0 80px #ffd43b,
-    0 0 120px #ffc107;
+    0 0 25px #fff,
+    0 0 50px #ffe066,
+    0 0 90px #ffd43b;
+}
+
+.lamp.on .bulb {
+  background: #fff;
+
+  box-shadow:
+    0 0 10px #fff,
+    0 0 25px #fff,
+    0 0 50px #ffd700,
+    0 0 80px #ffd700;
+}
+
+.light.active {
+  opacity: 1;
+}
+
+@media (max-width: 768px) {
+  .lamp {
+    top: 3%;
+  }
+
+  .lamp-shade {
+    width: 100px;
+    height: 60px;
+  }
+
+  .bulb {
+    width: 35px;
+    height: 35px;
+  }
+
+  .cord {
+    height: 90px;
+  }
+
+  .handle {
+    width: 20px;
+    height: 20px;
+  }
+
+  .light {
+    width: 450px;
+    height: 600px;
+  }
+
+  .instruction {
+    font-size: 14px;
+    bottom: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .lamp {
+    top: 2%;
+  }
+
+  .lamp-shade {
+    width: 80px;
+    height: 50px;
+  }
+
+  .cord {
+    height: 70px;
+  }
+
+  .light {
+    width: 350px;
+    height: 500px;
+  }
 }
