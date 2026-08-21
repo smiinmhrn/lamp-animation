@@ -3,6 +3,8 @@ const handle = document.querySelector("#handle");
 const cord = document.querySelector("#cord");
 const light = document.querySelector("#light");
 
+const switchSound = new Audio("./sounds/switch.mp3");
+
 let isDragging = false;
 
 let startY = 0;
@@ -67,6 +69,12 @@ document.addEventListener("pointerup", () => {
   handle.style.transform = "translateY(0)";
 
   if (pullDistance >= MIN_PULL_TO_TOGGLE) {
+    if (isLampOn) {
+      playSound(4, 5);
+    } else {
+      playSound(0.8, 1);
+    }
+
     toggleLamp();
   }
 
@@ -93,4 +101,22 @@ function turnOffLamp() {
   lamp.classList.remove("on");
 
   light.classList.remove("active");
+}
+
+function playSound(startTime, endTime) {
+  switchSound.pause();
+
+  switchSound.currentTime = startTime;
+
+  switchSound.play();
+
+  const stopSound = () => {
+    if (switchSound.currentTime >= endTime) {
+      switchSound.pause();
+
+      switchSound.removeEventListener("timeupdate", stopSound);
+    }
+  };
+
+  switchSound.addEventListener("timeupdate", stopSound);
 }
