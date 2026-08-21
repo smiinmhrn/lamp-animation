@@ -1,3 +1,5 @@
+/* main styles (lamp is off)*/
+
 body {
   display: flex;
   justify-content: center;
@@ -18,6 +20,11 @@ body {
   height: 150px;
   border: 2px solid white;
   border-radius: 100px 100px 100% 100%;
+  background-color: transparent;
+
+  transition:
+    background-color 1s,
+    box-shadow 1s;
 }
 
 .cap {
@@ -37,4 +44,29 @@ body {
   height: 10px;
   border: 2px solid white;
   border-radius: 100%;
+}
+
+/* lamp is on */
+
+/* body.on {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #f5e0a3;
+  min-height: 100vh;
+} */
+
+.blub.on {
+  width: 100px;
+  height: 150px;
+  border: 2px solid white;
+  border-radius: 100px 100px 100% 100%;
+  background-color: transparent;
+  background-color: #ffd700;
+  box-shadow:
+    0 0 10px #fff,
+    0 0 20px #fff,
+    0 0 40px #ffe066,
+    0 0 80px #ffd43b,
+    0 0 120px #ffc107;
 }
