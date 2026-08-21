@@ -1,0 +1,40 @@
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #0d0d3b;
+  min-height: 100vh;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.blub {
+  width: 100px;
+  height: 150px;
+  border: 2px solid white;
+  border-radius: 100px 100px 100% 100%;
+}
+
+.cap {
+  width: 50px;
+  height: 30px;
+  border: 2px solid white;
+  border-radius: 100% 100% 100% 100%;
+}
+
+.cord {
+  height: 150px;
+  border: 2px solid white;
+}
+
+.handle {
+  width: 10px;
+  height: 10px;
+  border: 2px solid white;
+  border-radius: 100%;
+}
